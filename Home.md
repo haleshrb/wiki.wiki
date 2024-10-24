@@ -19,3 +19,76 @@ sudo apt-get install git -y
 git config --global user.name "$USER $(hostname)"
 git config --global user.email "$USER@$(hostname)"
 ```
+### Disable root login keeping root user login open may lead to security issues, hacks
+
+```
+ sudo sed -i '/#PermitRootLogin yes/c\PermitRootLogin no' /etc/ssh/sshd_config
+    sudo systemctl restart sshd
+    Edit ssh config: 
+       sudo nano /etc/ssh/sshd_config
+    Change this line:
+       PasswordAuthentication no
+    to
+       PasswordAuthentication yes
+    Restart daemon: 
+    sudo systemctl restart sshd
+
+```
+### Generate SSH key if u like to clone any repo or to use ssh-copy-id
+
+```
+ssh-keygen -t rsa -b 4096 -C "$(git config --global user.email)"
+```
+### Add ssh public key to github([tech.shoppre@gmail.com](mailto:tech.shoppre@gmail.com)) https://github.com/settings/ssh/new
+```
+cat ~/.ssh/id_rsa.pub
+```
+### Ensure ssh-agent is enabled
+
+```
+eval "$(ssh-agent -s)"
+ssh-add ~/.ssh/id_rsa
+```
+### install iptables
+```
+sudo apt-get install iptables-persistent
+sudo systemctl start iptables
+sudo systemctl enable iptables
+```
+### IPTables works on the basis of rules clean all rules by below commands
+
+```
+sudo iptables -P INPUT ACCEPT
+sudo iptables -P OUTPUT ACCEPT
+sudo iptables -F
+```
+### keep established connections
+
+```
+sudo iptables -A INPUT -m conntrack --ctstate ESTABLISHED,RELATED -j ACCEPT
+ssh port for all
+sudo iptables -A INPUT -p tcp --dport 22 -j ACCEPT
+sudo iptables -A INPUT -p tcp --dport 80 -j ACCEPT
+sudo iptables -A INPUT -p tcp --dport 443 -j ACCEPT
+```
+### enable mysql port
+```
+sudo iptables -A INPUT -p tcp --dport 3306 -j ACCEPT
+```
+### loopback - means local network
+
+```
+sudo iptables -I INPUT 1 -i lo -j ACCEPT
+sudo iptables -A INPUT -j DROP # should be always at the last - drop all other traffic
+```
+### Finally Save Rules
+
+```
+sudo iptables-save | sudo tee /etc/iptables/rules.v4 > /dev/null
+sudo systemctl restart iptables
+```
+### Install nginx
+
+```
+sudo apt install nginx
+```
