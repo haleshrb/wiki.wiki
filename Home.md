@@ -92,3 +92,40 @@ sudo systemctl restart iptables
 ```
 sudo apt install nginx
 ```
+### install pm2
+### install certbot
+### install PHP 7.2.34
+
+
+# setup nginx file
+### goto inside the nginx file and change the user - pulse
+```
+sudo nano /etc/nginx/nginx.conf 
+```
+### start pm2 
+```
+pm2 ls
+pm2 desc 
+pm2 start app.js --name="name of server"
+```
+### pm2 run - go-to file location and run the command
+```
+pm2 start app.js --name="name of server"
+```
+### location of pm2 server
+```
+cd /home/pulse/shoppre/courier/server/
+```
+
+# setup PHP
+
+```
+sudo nano /etc/php/7.2/fpm/pool.d/www.conf
+```
+### update nginx fastcgi_pass like below - get fastcgi port from  listen direcotry in (/etc/php/7.2/fpm/pool.d/www.conf)
+```
+fastcgi_pass unix:/run/php/php7.2-fpm.sock;
+```
+
+
+
