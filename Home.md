@@ -118,7 +118,7 @@ cd /home/pulse/shoppre/courier/server/
 ```
 
 # setup PHP
-
+### update the user and group and listen.owner =  listen.group = 
 ```
 sudo nano /etc/php/7.2/fpm/pool.d/www.conf
 ```
@@ -126,6 +126,13 @@ sudo nano /etc/php/7.2/fpm/pool.d/www.conf
 ```
 fastcgi_pass unix:/run/php/php7.2-fpm.sock;
 ```
-
+### confile setup
+```
+cd /etc/nginx/conf.d/
+```
+### Change the config file - fastcgi_pass    unix:/run/php/php7.2-fpm.sock;
+```
+sudo nano staging-www.shoppre.com.conf 
+```
 
 
