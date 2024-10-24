@@ -1,6 +1,6 @@
 ## Ubuntu server setup from scratch
 
-Create pulse user
+### Create pulse user
 '''
 adduser pulse
 passwd pulse
