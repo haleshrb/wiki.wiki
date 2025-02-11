@@ -27,8 +27,36 @@ sudo systemctl enable mysql
 sudo systemctl status mysql
 
 ~~~
+# Create pulse user
 
+~~~
+adduser pulse
+passwd pulse
+su - pulse
+sudo ls /root
 
+~~~
+# setup IST
+
+~~~
+sudo rm /etc/localtime
+sudo ln -s /usr/share/zoneinfo/Asia/Kolkata /etc/localtime
+~~~
+# Disable root login keeping root user login open may lead to security issues, hacks
+
+~~~
+ sudo sed -i '/#PermitRootLogin yes/c\PermitRootLogin no' /etc/ssh/sshd_config
+    sudo systemctl restart sshd
+    Edit ssh config: 
+       sudo nano /etc/ssh/sshd_config
+    Change this line:
+       PasswordAuthentication no
+    to
+       PasswordAuthentication yes
+    Restart daemon: 
+    sudo systemctl restart sshd
+
+~~~
 
 
 ### Editing if sudo apt update shows an error
