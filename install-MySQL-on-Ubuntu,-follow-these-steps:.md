@@ -53,3 +53,13 @@ sudo dpkg-reconfigure mysql-apt-config
 sudo apt update
 
 ~~~
+
+
+
+### Remove sudo in MySQL 
+~~~
+sudo mysql -u root -p
+ALTER USER 'root'@'localhost' IDENTIFIED WITH mysql_native_password BY 'your_new_password';
+FLUSH PRIVILEGES;
+
+~~~
