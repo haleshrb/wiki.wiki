@@ -91,3 +91,54 @@ ALTER USER 'root'@'localhost' IDENTIFIED WITH mysql_native_password BY 'your_new
 FLUSH PRIVILEGES;
 
 ~~~
+
+
+#  Install Nginx
+~~~
+sudo apt install nginx -y
+sudo systemctl start nginx
+sudo systemctl enable nginx
+sudo systemctl status nginx
+
+~~~
+
+
+# install phpMyAdmin 5.2.2
+~~~
+sudo apt update && sudo apt upgrade -y
+sudo apt install software-properties-common apt-transport-https wget -y
+cd /usr/share
+sudo wget https://files.phpmyadmin.net/phpMyAdmin/5.2.2/phpMyAdmin-5.2.2-all-languages.tar.gz
+sudo tar xvf phpMyAdmin-5.2.2-all-languages.tar.gz
+sudo mv phpMyAdmin-5.2.2-all-languages phpmyadmin
+sudo rm phpMyAdmin-5.2.2-all-languages.tar.gz
+~~~
+
+#  Set Proper Permissions
+~~~
+sudo chown -R pulse:pulse /usr/share/phpmyadmin
+sudo chmod -R 755 /usr/share/phpmyadmin
+~~~
+
+
+
+# PHP 7.4 
+~~~
+sudo apt update
+sudo apt install software-properties-common -y
+sudo add-apt-repository ppa:ondrej/php -y
+sudo apt update
+~~~
+#  Install PHP 7.4 and Required Extensions
+~~~
+sudo apt install php7.4 php7.4-fpm php7.4-cli php7.4-mysql php7.4-curl php7.4-mbstring php7.4-xml php7.4-zip -y
+php -v
+
+~~~
+
+# Step 3: Start and Enable PHP-FPM
+~~~
+sudo systemctl enable php7.4-fpm
+sudo systemctl start php7.4-fpm
+sudo systemctl status php7.4-fpm
+~~~
