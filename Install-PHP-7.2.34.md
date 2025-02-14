@@ -14,6 +14,12 @@ sudo visudo
 ```
 pulse ALL=(ALL) ALL
 ```
+# 
+~~~
+sudo systemctl restart php7.2-fpm
+sudo systemctl restart nginx
+
+~~~
 
 
 ### install PHP 7.2.34
