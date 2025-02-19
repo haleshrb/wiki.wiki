@@ -1,6 +1,13 @@
 # Step 1: Install Nginx
 ~~~
+sudo apt update
 sudo apt install -y nginx
+
+~~~
+# After installation, start and enable Nginx:
+~~~
+sudo systemctl start nginx
+sudo systemctl enable nginx
 ~~~
 # Change Nginx User from www-data to pulse
 ~~~
@@ -10,7 +17,9 @@ sudo nano nginx.conf
 # Find the following line:
 ~~~
 user www-data;
-and change it to:
+~~~
+# and change it to:
+~~~
 user pulse;
 ~~~
 # Restart Nginx
@@ -20,9 +29,18 @@ sudo systemctl restart nginx
 
 
 ## Install PHP 8.3
-#  Install PHP 8.3
+#  To install PHP 8.3, run the following commands
+
 ~~~
- sudo apt install -y php8.3 php8.3-fpm
+sudo apt update
+sudo add-apt-repository ppa:ondrej/php -y
+sudo apt update
+sudo apt install -y php8.3 php8.3-fpm php8.3-cli php8.3-mysql php8.3-common php8.3-xml php8.3-mbstring php8.3-zip php8.3-curl
+~~~
+# Once installed, start and enable PHP-FPM:
+~~~
+sudo systemctl start php8.3-fpm
+sudo systemctl enable php8.3-fpm
 ~~~
 
 
