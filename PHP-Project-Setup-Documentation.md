@@ -33,16 +33,19 @@ cd /etc/php/8.3/fpm/pool.d
 sudo nano www.conf
 ~~~
 # Find and modify the following lines:
+~~~
 user = www-data
 group = www-data
 listen.owner = www-data
 listen.group = www-data
+~~~
 # Change them to:
+ ~~~
  user = pulse
  group = pulse
  listen.owner = pulse
  listen.group = pulse
-
+~~~
 # Restart PHP-FPM
 ~~~
 sudo systemctl restart php8.3-fpm
