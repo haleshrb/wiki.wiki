@@ -1,3 +1,17 @@
+# How to Change the Hostname on an Ubuntu Server
+## Step 1: Check the Current Hostname
+~~~
+hostname
+~~~
+## Step 2: Change the Hostname
+## To change the hostname, use the following command, replacing parcel.shoppre.com with your desired hostname:
+~~~
+sudo hostname parcel.shoppre.com
+~~~
+## Restart hostname-related services:
+~~~
+sudo systemctl restart systemd-logind
+~~~
 # Install mailutils and Configure SMTP on Ubuntu
 ## 1. Install mailutils (if not installed)
 ## (During installation, it may ask for a default mail configuration. Choose "Internet Site" when prompted.)
