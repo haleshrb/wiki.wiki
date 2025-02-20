@@ -25,8 +25,6 @@ smtp_tls_CAfile = /etc/ssl/certs/ca-certificates.crt
 ~~~
 sudo nano /etc/postfix/sasl_passwd
 ~~~
-sudo nano /etc/postfix/sasl_passwd
-~~~
 # Add your AWS SMTP credentials:
 ## Replace AKIXXXXXXXXXXXX and BF1XXXXXXXXXXXX with your actual AWS SES SMTP username and password.
 
