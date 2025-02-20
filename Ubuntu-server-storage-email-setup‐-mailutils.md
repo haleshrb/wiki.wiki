@@ -53,3 +53,28 @@ sudo systemctl status postfix
 echo "Test email from mailutils" | mail -s "SMTP Mail Test" halesh@shoppre.com
 ~~~
 
+
+# script checks the disk usage of the root (/) partition and sends an email alert if it exceeds the defined threshold (80%).
+~~~
+#!/bin/bash
+
+# Get disk usage percentage (only the number)
+CURRENT=$(df --output=pcent / | tail -1 | tr -dc '0-9')
+THRESHOLD=80
+
+# Email details
+SUBJECT="Disk space alert phpapp1 server(44.204.108.206)"
+EMAILS="punith@shoppre.com halesh@shoppre.com"
+
+# Check if current usage is above threshold
+if [ "$CURRENT" -gt "$THRESHOLD" ]; then
+    echo -e "Your root partition remaining free space is critically low. Used: $CURRENT%" | mailx -s "$SUBJECT" $EMAILS
+fi
+~~~
+# Steps to Use:
+## 1. Save this script as checkDisk.sh
+## 2. Make it executable:
+~~~
+chmod +x checkDisk.sh
+~~~
+
