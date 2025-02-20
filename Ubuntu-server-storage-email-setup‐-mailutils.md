@@ -14,7 +14,7 @@ sudo systemctl restart systemd-logind
 ~~~
 # Install mailutils and Configure SMTP on Ubuntu
 ## 1. Install mailutils (if not installed)
-## (During installation, it may ask for a default mail configuration. Choose "Internet Site" when prompted.)
+###  (During installation, it may ask for a default mail configuration. Choose "Internet Site" when prompted.)
 ~~~
 sudo apt update
 sudo apt install mailutils 
@@ -23,7 +23,7 @@ sudo apt install mailutils
 ~~~
 sudo nano /etc/postfix/main.cf
 ~~~
-## For AWS SES SMTP (Amazon SES)(change settings based on your SMTP provider)
+###  For AWS SES SMTP (Amazon SES)(change settings based on your SMTP provider)
 ~~~
 relayhost = [email-smtp.us-east-1.amazonaws.com]:587
 smtp_sasl_auth_enable = yes
@@ -40,7 +40,7 @@ smtp_tls_CAfile = /etc/ssl/certs/ca-certificates.crt
 sudo nano /etc/postfix/sasl_passwd
 ~~~
 # Add your AWS SMTP credentials:
-## Replace AKIXXXXXXXXXXXX and BF1XXXXXXXXXXXX with your actual AWS SES SMTP username and password.
+###  Replace AKIXXXXXXXXXXXX and BF1XXXXXXXXXXXX with your actual AWS SES SMTP username and password.
 
 
 ~~~
