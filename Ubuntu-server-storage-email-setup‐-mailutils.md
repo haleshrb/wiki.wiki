@@ -4,7 +4,7 @@
 hostname
 ~~~
 ## Step 2: Change the Hostname
-## To change the hostname, use the following command, replacing parcel.shoppre.com with your desired hostname:
+### To change the hostname, use the following command, replacing parcel.shoppre.com with your desired hostname:
 ~~~
 sudo hostname parcel.shoppre.com
 ~~~
