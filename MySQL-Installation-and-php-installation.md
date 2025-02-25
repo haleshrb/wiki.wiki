@@ -51,3 +51,29 @@ SELECT user, host, authentication_string, plugin FROM mysql.user;
 ~~~
 sudo systemctl restart mysql
 ~~~
+
+
+# install phpMyAdmin 5.2.2
+~~~
+sudo apt update && sudo apt upgrade -y
+sudo apt install software-properties-common apt-transport-https wget -y
+cd /usr/share
+sudo wget https://files.phpmyadmin.net/phpMyAdmin/5.2.2/phpMyAdmin-5.2.2-all-languages.tar.gz
+sudo tar xvf phpMyAdmin-5.2.2-all-languages.tar.gz
+sudo mv phpMyAdmin-5.2.2-all-languages phpMyAdmin
+sudo rm phpMyAdmin-5.2.2-all-languages.tar.gz
+~~~
+# Set Proper Permissions
+~~~
+sudo chown -R pulse:pulse /usr/share/phpMyAdmin
+sudo chmod -R 755 /usr/share/phpMyAdmin
+~~~
+
+#****Resolving "Error Establishing a Database Connection" in WordPress
+## Issue Overview(When setting up WordPress with MySQL and phpMyAdmin, you may encounter the following error:)
+## Warning: mysqli_real_connect(): The server requested authentication method unknown to the client [caching_sha2_password] ...
+Error establishing a database connection
+## This issue occurs because MySQL is using caching_sha2_password authentication, which older PHP versions and WordPress do not support by default.
+
+![image](https://github.com/user-attachments/assets/24cc70b1-a3d7-42b6-a204-535b1371e251)
+
