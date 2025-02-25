@@ -69,7 +69,7 @@ sudo chown -R pulse:pulse /usr/share/phpMyAdmin
 sudo chmod -R 755 /usr/share/phpMyAdmin
 ~~~
 
-#****Resolving "Error Establishing a Database Connection" in WordPress
+****Resolving "Error Establishing a Database Connection" in WordPress
 ## Issue Overview(When setting up WordPress with MySQL and phpMyAdmin, you may encounter the following error:)
 ## Warning: mysqli_real_connect(): The server requested authentication method unknown to the client [caching_sha2_password] ...
 Error establishing a database connection
