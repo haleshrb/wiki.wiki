@@ -76,4 +76,13 @@ Error establishing a database connection
 ## This issue occurs because MySQL is using caching_sha2_password authentication, which older PHP versions and WordPress do not support by default.
 
 ![image](https://github.com/user-attachments/assets/24cc70b1-a3d7-42b6-a204-535b1371e251)
+****solution
+## If the issue appears during setup, configure the MySQL user to use mysql_native_password.
+
+
+
+
+
+
+
 
