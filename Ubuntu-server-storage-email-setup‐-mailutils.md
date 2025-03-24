@@ -5,6 +5,7 @@ hostname
 ~~~
 ## Step 2: Change the Hostname
 ### To change the hostname, use the following command, replacing parcel.shoppre.com with your desired hostname:
+### You must use a verified domain under shoppre.com for it to work. For example, inditrunk.shoppre.com will work because shoppre.com is a verified domain. However, inditrunk.com will not work since it is not under shoppre.com.
 ~~~
 sudo hostname parcel.shoppre.com
 ~~~
