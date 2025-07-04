@@ -66,6 +66,7 @@ docker run -d -p 2027:2027 --name seo-blog-blue my-seo-blog
 ###  Summary
 
 Run Blue - docker run -p 2027:2027
+
 Run Green - docker run -p 2028:2027
 
 NGINX Switch - Update proxy to 2028
