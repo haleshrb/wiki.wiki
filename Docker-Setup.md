@@ -6,6 +6,15 @@ sudo apt-get install docker.io
 ~~~
 sudo systemctl status docker
 ~~~
+# Command to Build with Timestamp:
+~~~
+docker build -t shoppre-cms:$(date +%Y%m%d%H%M%S) .
+~~~
+# Run Docker Image on Port 2027
+~~~
+docker run -d -e PORT=2027 -p 2027:2027 shoppre-cms:20250708110558
+~~~
+
 ### check docker ps, it's showing permission error (docker ps
 permission denied while trying to connect to the Docker daemon socket at unix:///var/run/docker.sock: Get "http://%2Fvar%2Frun%2Fdocker.sock/v1.47/containers/json": dial unix /var/run/docker.sock: connect: permission denied
 )
