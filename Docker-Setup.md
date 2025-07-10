@@ -84,9 +84,103 @@ Rollback Easy - Revert proxy, restart Blue
 
 
 
+# GitHub Actions Workflow (.github/workflows/deploy.yml):
+~~~
+name: Build & Deploy
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Login to Docker Hub
+        uses: docker/login-action@v3
+        with:
+          username: ${{ secrets.DOCKER_USERNAME }}
+          password: ${{ secrets.DOCKER_PASSWORD }}
+
+      - name: Build and Push Image
+        uses: docker/build-push-action@v5
+        with:
+          context: .
+          file: ./Dockerfile
+          push: true
+          tags: haleshrb/test:latest
+
+      - name: SSH & Deploy to Server
+        uses: appleboy/ssh-action@v1.0.0
+        with:
+          host: ${{ secrets.DEPLOY_SERVER }}
+          username: ${{ secrets.DEPLOY_USER }}
+          key: ${{ secrets.DEPLOY_SSH_KEY }}
+          script: |
+            docker pull haleshrb/test:latest
+            docker stop shopprecms-container-v2 || true
+            docker rm shopprecms-container-v2 || true
+            docker run -d --name shopprecms-container-v2 -p 2027:2027 haleshrb/test:latest
+~~~
+## Add SSH Key Secrets to your GitHub repo:
+~~~
+DEPLOY_SERVER: 194.195.112.247 (server IP)
+
+DEPLOY_USER: pulse (server user name)
+
+DEPLOY_SSH_KEY: your private SSH key contents (never add password-based login)
+
+### GitHub Repo → Settings → Secrets and variables → Actions → New repository secret
+
+~~~
+
+DOCKER_USERNAME | Your Docker Hub username
+DOCKER_PASSWORD | Your Docker Hub password
+DEPLOY_SERVER | 194.195.112.247
+DEPLOY_USER | pulse
+DEPLOY_SSH_KEY | Contents of your private key
 
 
+~~~
+### How to add DEPLOY_SSH_KEY in git 
+## Navigate to:
+~~~
+Settings → Secrets and variables → Actions → New repository secret
+~~~
+## In the Name field, enter:
+~~~
+DEPLOY_SSH_KEY
+~~~
+## In the Secret field, paste the full private key content (id_rsa).
 
+## Click Add secret.
+
+## Private Key Formatting
+### GitHub secrets sometimes corrupt multiline strings. Make sure the private key in DEPLOY_SSH_KEY:
+~~~
+Starts with -----BEGIN OPENSSH PRIVATE KEY-----
+
+Ends with -----END OPENSSH PRIVATE KEY-----
+~~~
+### Was added by pasting as a secret, not uploading a file
+
+### Also, confirm that the public key is in your server's ~/.ssh/authorized_keys under the pulse user:
+
+ ~~~
+cat ~/.ssh/id_rsa.pub >> ~/.ssh/authorized_keys
+chmod 600 ~/.ssh/authorized_keys
+~~~
+### id_rsa_deploy ← PRIVATE KEY (put this in GitHub Secret)
+
+id_rsa_deploy.pub ← PUBLIC KEY (put this in server)
 
 
 
