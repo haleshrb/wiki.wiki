@@ -187,3 +187,20 @@ id_rsa_deploy.pub ← PUBLIC KEY (put this in server)
 
 
 
+
+# reate a Docker Hub account and set it up for deployment with GitHub Actions
+## Create a Docker Hub Account
+1.Go to: https://hub.docker.com
+2. Click Sign Up
+3. Fill details:
+. Username (unique)
+. Email
+. Password
+4. Verify your email
+5. Login to Docker Hub
+6. Done — your Docker Hub account is ready.
+
+
+
+
+
