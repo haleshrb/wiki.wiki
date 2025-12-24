@@ -3,6 +3,7 @@
 sudo nano /usr/local/bin/ssh_login_logout_mail.sh
 
 ~~~
+~~~
 #!/bin/bash
 
 EMAIL="halesh@shoppre.com"
