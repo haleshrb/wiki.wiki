@@ -91,3 +91,73 @@ fi
 chmod +x checkDisk.sh
 ~~~
 
+
+
+### Ubuntu Server – SSH Login & Logout Mail Notification
+## Install Mail Service
+~~~
+sudo apt update
+sudo apt install postfix mailutils -y
+~~~
+## Test mail (must work)
+~~~
+echo "Mail test" | mail -s "TEST MAIL" halesh@shoppre.com
+~~~
+### Create Login / Logout Script
+~~~
+sudo nano /usr/local/bin/ssh_login_logout_mail.sh
+~~~
+## Paste this EXACT script
+~~~
+#!/bin/bash
+
+# ---- CONFIG ----
+TO="halesh@shoppre.com,punith@shoppre.com"
+LOG="/tmp/ssh_pam_debug.log"
+
+# ---- ONLY FOR SSH & USER pulse ----
+[ "$PAM_USER" != "pulse" ] && exit 0
+[ -z "$PAM_RHOST" ] && exit 0
+
+/bin/echo "Triggered: $PAM_TYPE User=$PAM_USER IP=$PAM_RHOST Time=$(date)" >> "$LOG"
+
+HOST="$(hostname)"
+USER="$PAM_USER"
+IP="$PAM_RHOST"
+TIME="$(date)"
+
+if [ "$PAM_TYPE" = "open_session" ]; then
+    /bin/echo -e "SSH LOGIN ALERT\n\nUser   : $USER\nIP     : $IP\nServer : $HOST\nTime   : $TIME" \
+    | /usr/bin/mail -s "SSH LOGIN | $USER@$HOST" "$TO"
+fi
+
+if [ "$PAM_TYPE" = "close_session" ]; then
+    /bin/echo -e "SSH LOGOUT ALERT\n\nUser   : $USER\nIP     : $IP\nServer : $HOST\nTime   : $TIME" \
+    | /usr/bin/mail -s "SSH LOGOUT | $USER@$HOST" "$TO"
+fi
+~~~
+### Set Correct Ownership & Permissions (MANDATORY)
+~~~
+sudo chown root:root /usr/local/bin/ssh_login_logout_mail.sh
+sudo chmod 755 /usr/local/bin/ssh_login_logout_mail.sh
+~~~
+### Configure PAM (MOST IMPORTANT STEP)
+~~~
+sudo nano /etc/pam.d/common-session
+~~~
+## Add this line at the VERY BOTTOM
+~~~
+session optional pam_exec.so seteuid /bin/bash /usr/local/bin/ssh_login_logout_mail.sh
+~~~
+### Ensure SSH Uses PAM
+~~~
+sudo grep -i UsePAM /etc/ssh/sshd_config
+~~~
+## Must show:
+~~~
+UsePAM yes
+~~~
+### Restart SSH
+~~~
+sudo systemctl restart ssh
+~~~
