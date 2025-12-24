@@ -42,7 +42,6 @@ fi
 
 echo "$BODY" | mail -s "$SUBJECT" "$EMAIL"
 ~~~
-~~~
 # Make Script Executable
 ~~~
 sudo chmod +x /usr/local/bin/ssh_login_logout_mail.sh
