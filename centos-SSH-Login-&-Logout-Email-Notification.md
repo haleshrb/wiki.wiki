@@ -68,6 +68,9 @@ session optional pam_exec.so /usr/local/bin/ssh_login_logout_mail.sh
 ~~~
 # Restart SSH Service
 ~~~
-sudo systemctl restart sshd
+sudo systemctl restart ssh
 ~~~
-
+# est mail ONLY (Before running script)
+~~~
+echo "SES test from staging server" | mail -s "SES Test" halesh@shoppre.com
+~~~
