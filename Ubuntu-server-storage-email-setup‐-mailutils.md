@@ -1,5 +1,13 @@
 # How to Change the Hostname on an Ubuntu Server
 ## Step 1: Check the Current Hostname
+## Set hostname permanently
+~~~
+sudo hostnamectl set-hostname www.shoppre.com
+~~~
+### Verify:
+~~~
+hostnamectl
+~~~
 ~~~
 hostname
 ~~~
