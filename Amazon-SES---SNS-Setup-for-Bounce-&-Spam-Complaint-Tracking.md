@@ -3,7 +3,7 @@
 
 
 
-# This document explains how to configure Amazon Simple Email Service (SES) with Amazon Simple Notification Service (SNS) to track email bounces and spam complaints.
+###  This document explains how to configure Amazon Simple Email Service (SES) with Amazon Simple Notification Service (SNS) to track email bounces and spam complaints.
 
 Services Used
 Service	Purpose
