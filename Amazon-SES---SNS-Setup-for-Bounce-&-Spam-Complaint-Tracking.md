@@ -29,7 +29,7 @@ Example:
 
 ses-bounce
 ses-complaints
-2. Create SNS Subscriptions
+# 2. Create SNS Subscriptions
 
 Open the SNS topic:
 
@@ -54,7 +54,7 @@ AWS will send a subscription confirmation email.
 
 You must click the confirmation link to activate the subscription.
 
-3. Configure SES Identity Notifications
+# 3. Configure SES Identity Notifications
 
 Open the Amazon SES Console.
 
@@ -84,7 +84,7 @@ Include original email headers
 
 Click Save changes.
 
-4. Email Event Flow
+# 4. Email Event Flow
 
 The following diagram explains the event flow.
 
@@ -108,7 +108,7 @@ SNS Topic receives notification
         │
         ▼
 SNS sends notification email
-5. Example Spam Complaint Notification
+# 5. Example Spam Complaint Notification
 
 If a recipient clicks Report Spam, Amazon SES sends a complaint notification through SNS.
 
@@ -131,7 +131,7 @@ complainedRecipients.emailAddress
 
 This email address represents the recipient who reported the email as spam.
 
-6. Example Bounce Notification
+# 6. Example Bounce Notification
 
 Example bounce notification:
 
@@ -153,7 +153,7 @@ The email address is invalid
 
 The address should be removed from the mailing list
 
-7. Handling Bounce and Complaint Events
+# 7. Handling Bounce and Complaint Events
 
 Your campaign system should update subscriber status when events occur.
 
@@ -166,7 +166,7 @@ unsubscribe = true
 
 This prevents sending emails to the same address again.
 
-8. SES Sending Limits
+# 8. SES Sending Limits
 
 Amazon SES monitors sender reputation.
 
@@ -178,7 +178,7 @@ Complaint Rate	< 0.1%
 
 If these limits are exceeded, Amazon SES may restrict or pause email sending.
 
-9. Testing the Configuration
+# 9. Testing the Configuration
 
 Amazon SES provides Mailbox Simulator addresses for testing.
 
