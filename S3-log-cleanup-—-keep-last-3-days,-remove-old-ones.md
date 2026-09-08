@@ -1,4 +1,3 @@
-
 # S3 log cleanup — keep last 3 days, remove old ones
 
 **Goal:** Once every 15 days, run a cleanup that keeps only the last 3 days of `parcel.shoppre.com/YYYY-MM-DD/` folders in the `parcel-server-logs` S3 bucket and removes all older ones.
@@ -31,14 +30,14 @@
     ]
   }]
 }
-~~~
+```
 
+4. **Next** → name it `parcel-log-cleanup-policy` → **Create policy**
 
-## 4.Next → name it parcel-log-cleanup-policy → Create policy
-Step 3 — Add the code
+## Step 3 — Add the code
+Back on the Lambda function → **Code** tab → replace `lambda_function.py` with:
 
-Back on the Lambda function → Code tab → replace lambda_function.py with:
-~~~
+```python
 import os
 import boto3
 from datetime import datetime, timedelta, timezone
@@ -82,34 +81,52 @@ def delete_prefix(prefix):
         objects = [{"Key": obj["Key"]} for obj in page.get("Contents", [])]
         if objects:
             s3.delete_objects(Bucket=BUCKET, Delete={"Objects": objects})
-~~~
-## Click Deploy.
-# Step 4 — Environment variables
-## Configuration → Environment variables → Edit → add:
-~~~
-Key	               Value
-BUCKET_NAME            parcel-server-logs
-PREFIX.                parcel.shoppre.com/
-RETENTION_DAYS        3
-~~~
-## Save
+```
 
+Click **Deploy**.
 
-# Step 5 — Timeout
+## Step 4 — Environment variables
+**Configuration** → **Environment variables** → **Edit** → add:
 
-Configuration → General configuration → Edit → Timeout = 1 min 0 sec → Save.
+| Key | Value |
+|---|---|
+| `BUCKET_NAME` | `parcel-server-logs` |
+| `PREFIX` | `parcel.shoppre.com/` |
+| `RETENTION_DAYS` | `3` |
 
-# Step 6 — Test it
-Test tab → Create new test event → name manual-test, payload {} → Save
-Click Test
-Confirm output shows {"deleted": [...]} with the expected folders
-Check the S3 bucket to confirm nothing unexpected was removed
-# Step 7 — Schedule every 15 days
-AWS Console → search EventBridge Scheduler → Create schedule
-Name: parcel-log-cleanup-15d
-Recurring schedule → Rate-based schedule → value 15, unit days (careful — defaults to "hours", must change to "days")
-Flexible time window: Off
-# Next
-Target: AWS Lambda → Invoke → select parcel-log-cleanup
-Next → Next (defaults fine) → Create schedule
+Save.
 
+## Step 5 — Timeout
+**Configuration** → **General configuration** → **Edit** → Timeout = `1 min 0 sec` → Save.
+
+## Step 6 — Test it
+1. **Test** tab → **Create new test event** → name `manual-test`, payload `{}` → Save
+2. Click **Test**
+3. Confirm output shows `{"deleted": [...]}` with the expected folders
+4. Check the S3 bucket to confirm nothing unexpected was removed
+
+## Step 7 — Schedule every 15 days
+1. AWS Console → search **EventBridge Scheduler** → **Create schedule**
+2. Name: `parcel-log-cleanup-15d`
+3. **Recurring schedule** → **Rate-based schedule** → value `15`, unit **days** (careful — defaults to "hours", must change to "days")
+4. Flexible time window: **Off**
+5. **Next**
+6. Target: **AWS Lambda → Invoke** → select `parcel-log-cleanup`
+7. **Next** → **Next** (defaults fine) → **Create schedule**
+
+---
+
+## Retention logic example
+
+If today (run date) is `2026-09-23` and `RETENTION_DAYS=3`:
+
+- **Kept:** `2026-09-21/`, `2026-09-22/`, `2026-09-23/`
+- **Deleted:** everything dated before `2026-09-21/`
+
+Formula: cutoff = run date − (RETENTION_DAYS − 1). Any folder dated before the cutoff is deleted.
+
+## Resources
+- Lambda function: `parcel-log-cleanup`
+- IAM inline policy: `parcel-log-cleanup-policy`
+- EventBridge schedule: `parcel-log-cleanup-15d`
+- S3 bucket: `parcel-server-logs`, prefix `parcel.shoppre.com/`
