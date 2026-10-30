@@ -1,5 +1,5 @@
 
-# Steps to Remove a File from Payment Summary
+# Steps to Remove ps a File from Payment Summary
 
 1. Go to https://db4.shoppre.com.
 2. Open the order_ecommerce_transactions table.
