@@ -1,5 +1,5 @@
 
-### Steps to Remove a File from Payment Summary
+# Steps to Remove a File from Payment Summary
 
 1. Go to https://db4.shoppre.com.
 2. Open the order_ecommerce_transactions table.
@@ -68,7 +68,7 @@ The Payment Transaction ID is now added to the transaction table.
 5. Confirm that the Payment Transaction ID is displayed correctly.
 
 
-## Procedure to Add / Update Credit Card in Personal Shopper Database
+# Procedure to Add / Update Credit Card in Personal Shopper Database
 
 When the *Personal Shopper team requests adding or updating a credit card in the database*, follow these steps:
 
