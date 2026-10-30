@@ -1,4 +1,4 @@
-~~~
+
 ### Steps to Remove a File from Payment Summary
 
 1. Go to https://db4.shoppre.com.
@@ -8,7 +8,6 @@
 5. Remove the PNG file reference from the object column.
 6. Save the changes.
 7. Verify that the file is no longer visible on the Payment Summary page.
-~~~
 
 # Steps to Create a Missing Payment Transaction ID
 
